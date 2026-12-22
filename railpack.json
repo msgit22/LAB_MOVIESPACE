@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.railpack.com",
   "deploy": {
-    "startCommand": "cd MovieSpace && gunicorn MovieSpace.wsgi --bind 0.0.0.0:$PORT"
+    "startCommand": "cd MovieSpace && python manage.py collectstatic --noinput && python manage.py migrate --noinput && gunicorn MovieSpace.wsgi --bind 0.0.0.0:$PORT"
   }
 }
